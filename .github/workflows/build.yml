@@ -1,0 +1,19 @@
+name: Build ddraw.dll (x86)
+on:
+  push:
+  workflow_dispatch:
+jobs:
+  build:
+    runs-on: windows-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: ilammy/msvc-dev-cmd@v1
+        with:
+          arch: x86
+      - name: Compile
+        shell: cmd
+        run: cl /nologo /LD /O2 /EHsc /MT ddraw.cpp /Fe:ddraw.dll user32.lib gdi32.lib ole32.lib windowscodecs.lib uuid.lib
+      - uses: actions/upload-artifact@v4
+        with:
+          name: ddraw-x86
+          path: ddraw.dll
